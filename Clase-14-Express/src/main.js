@@ -3,6 +3,7 @@ import express from 'express'
 import statusRouter from "./routes/status.router.js";
 import productRouter from "./routes/product.router.js";
 import ENVIRONMENT from "./config/environment.config.js";
+import authRouter from "./routes/auth.router.js";
 
 
 connectMongoDB()
@@ -19,7 +20,7 @@ app.use(express.json())
 
 app.use('/api/status', statusRouter)
 app.use('/api/products', productRouter)
-
+app.use('/api/auth', authRouter)
 
 /* 
 Crear una ruta llamda /api/auth
@@ -35,7 +36,7 @@ Crear una ruta llamda /api/auth
 app.listen(
     ENVIRONMENT.PORT,
     () => {
-        console.log(`Aplicacion escuchando exitosamente en el puerto ${PORT}`)
+        console.log(`Aplicacion escuchando exitosamente en el puerto ${ENVIRONMENT.PORT}`)
     }
 )
 

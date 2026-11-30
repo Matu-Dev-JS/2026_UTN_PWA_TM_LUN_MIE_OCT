@@ -6,7 +6,7 @@ import Usuario from "../models/user.model.js";
 
 
 export async function crearUsuario (nombre, email, password){
-    await Usuario.create({
+    return await Usuario.create({
         nombre: nombre,
         email: email,
         password: password
@@ -14,7 +14,7 @@ export async function crearUsuario (nombre, email, password){
 }
 
 export async function buscarUsuarioPorEmail(email){
-    return await Usuario.find({email: email})
+    return await Usuario.findOne({email: email})
 }
 
 export async function buscarUsuarioPorId (usuario_id){
