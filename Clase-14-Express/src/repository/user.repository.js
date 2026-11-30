@@ -13,6 +13,10 @@ export async function crearUsuario (nombre, email, password){
     })
 }
 
+export async function buscarUsuarioPorEmail(email){
+    return await Usuario.find({email: email})
+}
+
 export async function buscarUsuarioPorId (usuario_id){
     return await Usuario.findById(usuario_id)
 }
