@@ -2,6 +2,9 @@ import express from "express"
 import { buscarUsuarioPorEmail, crearUsuario } from "../repository/user.repository.js"
 import { validarEmail, validarStringRequerido } from "../utils/validation.utils.js"
 import bcrypt from 'bcrypt'
+import jwt from 'jsonwebtoken'
+import ENVIRONMENT from "../config/environment.config.js"
+
 
 const authRouter = express.Router()
 
@@ -133,9 +136,33 @@ authRouter.post(
             )
         }
 
+        /* Estos datos se guardaran en la credencial de acceso, IMPORTANTE NO COLOCAR DATOS SENSIBLES */
+        const datos_sesion = {
+            email: usuario.email,
+            nombre: usuario.nombre,
+            fecha_creacion: usuario.fecha_creacion,
+            id: usuario._id
+        }
+
+        /* 
+        Firmar un jsonwebtoken
+        un JSONWEBTOKEN es un objeto de JS pasado a JSON y luego pasado a base64, a su vez este token estara firmado por medio de una clave encriptada, osea que info esta "publica" pero la gracia es que esta FIRMADA, es decir que podemos verificar su autoria
+
+        .sing recibe: 
+            1. contenido (un objeto de JS con los datos a guardar en sesion)
+            2. clave
+        */
+        const access_token = jwt.sign(
+            datos_sesion,
+            ENVIRONMENT.JWT_SECRET_KEY
+        )
+
         return response.status(200).json({
             ok:true,
-            message: "Sesion iniciada con exito"
+            message: "Sesion iniciada con exito",
+            data: {
+                access_token
+            }
         })
     }   
 )
