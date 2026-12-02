@@ -1,6 +1,7 @@
 import express from "express"
 import { buscarUsuarioPorEmail, crearUsuario } from "../repository/user.repository.js"
 import { validarEmail, validarStringRequerido } from "../utils/validation.utils.js"
+import bcrypt from 'bcrypt'
 
 const authRouter = express.Router()
 
@@ -49,8 +50,10 @@ authRouter.post(
             })
         }
 
+        const contraseniaEncriptada = await bcrypt.hash(password, 12)
+
         // 3. Crear el usuario en la db
-        const usuarioCreado = await crearUsuario(nombreNormalizado, emailNormalizado, password)
+        const usuarioCreado = await crearUsuario(name, email, contraseniaEncriptada)
 
         // 4. Finalizar (responder que se creo correctamente)
         return response.status(201).json({
@@ -74,5 +77,67 @@ authRouter.post(
         })
     }
 })
+
+//POST /api/auth/login
+//body: {email, password}
+/* 
+Verificar email
+Verificar password
+Buscar por email al usuario
+Comparar la password con el hash guardado en DB
+*/
+
+authRouter.post(
+    '/login',
+    async function (request, response) {
+        const {email, password} = request.body || {}
+
+        if (!validarStringRequerido(email)) {
+            return response.status(400).json({
+                ok: false,
+                message: "El campo email es requerido"
+            })
+        }
+        if (!validarEmail(email)) {
+            return response.status(400).json({
+                ok: false,
+                message: "El campo email debe tener un formato valido"
+            })
+        }
+        if (!validarStringRequerido(password)) {
+            return response.status(400).json({
+                ok: false,
+                message: "El campo password es requerido"
+            })
+        }
+
+        const usuario = await buscarUsuarioPorEmail(email)
+        if(!usuario){
+            return response.status(401).json(
+                {
+                    ok: false,
+                    message: "Mail o contraseña incorrecta"
+                    //message: "Usuario no encontrado"
+                }
+            )
+        }
+
+        const esLaContraseniaCorrecta = await bcrypt.compare(password, usuario.password)
+
+        if(!esLaContraseniaCorrecta){
+            return response.status(401).json(
+                {
+                    ok: false,
+                    message: "Mail o contraseña incorrecta"
+                }
+            )
+        }
+
+        return response.status(200).json({
+            ok:true,
+            message: "Sesion iniciada con exito"
+        })
+    }   
+)
 
 export default authRouter

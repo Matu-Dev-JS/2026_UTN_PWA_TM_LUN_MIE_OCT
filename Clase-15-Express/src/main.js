@@ -22,16 +22,6 @@ app.use('/api/status', statusRouter)
 app.use('/api/products', productRouter)
 app.use('/api/auth', authRouter)
 
-/* 
-Crear una ruta llamda /api/auth
-/api/auth: Trabajara consultas relacionadas a la autentificacion del usuario
-    POST /register : body: {email: (debe ser email y requerido), name: (requerido), password: (requerido)}
-        Que hace?
-            1. Validar campos del body 
-            2. Validar que el usuario no exista (para eso usar el email)
-            3. Crear el usuario en la db
-            4. Finalizar (responder que se creo correctamente)
-*/
 
 app.listen(
     ENVIRONMENT.PORT,
@@ -41,3 +31,13 @@ app.listen(
 )
 
 
+/* 
+Nunca debemos guardar datos sensibles crudos en la DB
+- nro de tarjeta
+- contraseña y credenciales
+- conversaciones de indole personal
+
+En caso de que quieras guardar un dato sensible en la DB solemos usar encriptacion
+Password:
+    Vamos a guardar un hash de la password del usuario (No la password cruda).
+*/
