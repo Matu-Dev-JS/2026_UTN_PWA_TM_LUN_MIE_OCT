@@ -1,5 +1,6 @@
 import express from 'express'
 import { crearProducto, eliminarProductoPorId, obtenerProductoPorId } from '../repository/product.repository.js'
+import authMiddleware from '../middlewares/auth.middleware.js'
 
 const products = []
 
@@ -71,7 +72,10 @@ productRouter.get(
 
 productRouter.post(
     '/', 
+    authMiddleware,
     async (request, response) => {
+
+        console.log("EL CLIENTE QUE QUIERE CREAR PRODUCTO ES ", request.user.nombre)
         const {title, price} = request.body
         if(!title || !price){
             return response.send({
