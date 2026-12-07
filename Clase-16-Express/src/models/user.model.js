@@ -14,6 +14,10 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    email_verificado: {
+        type: Boolean,
+        default: false
+    },
     fecha_creacion: {
         type: Date,
         default: Date.now

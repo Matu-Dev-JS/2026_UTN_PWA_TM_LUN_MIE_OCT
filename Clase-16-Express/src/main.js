@@ -5,6 +5,7 @@ import productRouter from "./routes/product.router.js";
 import ENVIRONMENT from "./config/environment.config.js";
 import authRouter from "./routes/auth.router.js";
 import workspaceRouter from "./routes/workspace.router.js";
+import mailerTransport from "./config/mailer.config.js";
 
 
 connectMongoDB()
@@ -43,3 +44,14 @@ Debe crear una membresia con rol "dueño" al id del usuario que emitio la consul
 PROTIP: Recuerden que pueden acceder a info de sesion mediante request.user (consologuenlo para ver en que formato viene)
 */
 
+/* mailerTransport.sendMail(
+    {
+        to: 'mati.dev.gimenez@gmail.com',
+        from: ENVIRONMENT.GMAIL_USERNAME,
+        subject: "Mail prueba",
+        html: `
+            <h1>Correo de prueba</h1>
+            <p>Hola a todos desde node.js</p>
+        `
+    }
+) */

@@ -4,6 +4,7 @@ import { validarEmail, validarStringRequerido } from "../utils/validation.utils.
 import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
 import ENVIRONMENT from "../config/environment.config.js"
+import mailerTransport from "../config/mailer.config.js"
 
 
 const authRouter = express.Router()
@@ -55,10 +56,33 @@ authRouter.post(
 
         const contraseniaEncriptada = await bcrypt.hash(password, 12)
 
-        // 3. Crear el usuario en la db
+        
         const usuarioCreado = await crearUsuario(name, email, contraseniaEncriptada)
 
-        // 4. Finalizar (responder que se creo correctamente)
+
+        const token_de_verificacion = jwt.sign(
+            {
+                email: email,
+                id: usuarioCreado._id
+            },
+            ENVIRONMENT.JWT_SECRET_KEY
+        )
+
+        await mailerTransport.sendMail({
+            to: email,
+            from: ENVIRONMENT.GMAIL_USERNAME,
+            subject: 'Verifica tu correo electronico',
+            html: `
+                <h1>Verifica tu correo electronico</h1>
+                <a href='${ENVIRONMENT.URL_BACKEND}/api/auth/verify-email/${token_de_verificacion}'>Click aqui</a>
+            `
+        })
+       
+
+
+        
+
+
         return response.status(201).json({
             ok: true,
             message: "Usuario creado correctamente",

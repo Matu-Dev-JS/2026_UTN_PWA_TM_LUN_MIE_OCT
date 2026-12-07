@@ -30,7 +30,7 @@ workspaceRouter.post(
                 title.trim(),
                 description
             );
-           
+            
             await crearMembresia(
                 "dueño",
                 request.user.id,
