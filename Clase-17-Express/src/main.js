@@ -6,6 +6,7 @@ import ENVIRONMENT from "./config/environment.config.js";
 import authRouter from "./routes/auth.router.js";
 import workspaceRouter from "./routes/workspace.router.js";
 import mailerTransport from "./config/mailer.config.js";
+import ServerError from "./utils/serverError.utils.js";
 
 
 connectMongoDB()
@@ -25,6 +26,37 @@ app.use('/api/products', productRouter)
 app.use('/api/auth', authRouter)
 app.use('/api/workspace', workspaceRouter)
 
+
+/* 
+Este middleware activara si algun endopoint lanza un error
+*/
+app.use(
+    (error, request, response, next) => {
+
+        if(error instanceof ServerError){
+            console.log("error esperable")
+            response.status(error.status).json(
+                {
+                    ok: false,
+                    message: error.message
+                }
+            )
+        }
+        else{
+            console.log("Error inesperado")
+            console.log('[SERVER ERROR]:', error.message)
+            response.status(500).json(
+                {
+                    ok: false,
+                    message: 'Error interno del servidor'
+                }
+            )
+        }
+    }
+)
+
+
+
 app.listen(
     ENVIRONMENT.PORT,
     () => {
@@ -34,24 +66,21 @@ app.listen(
 
 
 /* 
-Crear un enrutador de workspaceRouter para las consultas de /api/workspace
+EN las aplicaciones existen 2 tipos de error
 
-Crear un endopoint POST /api/workspace dentro del enrutador para crear un espacio de trabajo, para hacer esta operacion el usuario DEBE ESTAR AUTENTIFICADO
-Recibe por body: {title, description}
-Debe crear validar que haya titulo
-Debe crear un espacio de trabajo en la DB
-Debe crear una membresia con rol "dueño" al id del usuario que emitio la consulta  
-PROTIP: Recuerden que pueden acceder a info de sesion mediante request.user (consologuenlo para ver en que formato viene)
+Los errores esperables
+    Tenemos codigos de status
+        EJ:
+            No se encuentra cierto recurso 404
+            No se esta autorizado 401
+            Consultaste muchas veces 429
+            El servidor no se pudo conectar con otro servicio 503
+
+Los errores inesperados
+    NO hay codigo de status, porque justamente NO fueron previstos
+        EJ:
+            Un error de tipeo
+            Un env mal cargado
+            Una funcion asincrona mal manejada
+            
 */
-
-/* mailerTransport.sendMail(
-    {
-        to: 'mati.dev.gimenez@gmail.com',
-        from: ENVIRONMENT.GMAIL_USERNAME,
-        subject: "Mail prueba",
-        html: `
-            <h1>Correo de prueba</h1>
-            <p>Hola a todos desde node.js</p>
-        `
-    }
-) */

@@ -5,6 +5,7 @@ import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
 import ENVIRONMENT from "../config/environment.config.js"
 import mailerTransport from "../config/mailer.config.js"
+import ServerError from "../utils/serverError.utils.js"
 
 
 const authRouter = express.Router()
@@ -13,96 +14,80 @@ const authRouter = express.Router()
 authRouter.post(
     "/register",
     async function (request, response) {
-        try {
-            const { name, email, password } = request.body || {}
 
-            // 1. Validar campos del body
-            if (!validarStringRequerido(email)) {
-                return response.status(400).json({
-                    ok: false,
-                    message: "El campo email es requerido"
-                })
-            }
-            if (!validarEmail(email)) {
-                return response.status(400).json({
-                    ok: false,
-                    message: "El campo email debe tener un formato valido"
-                })
-            }
-            if (!validarStringRequerido(name)) {
-                return response.status(400).json({
-                    ok: false,
-                    message: "El campo name es requerido"
-                })
-            }
-            if (!validarStringRequerido(password)) {
-                return response.status(400).json({
-                    ok: false,
-                    message: "El campo password es requerido"
-                })
-            }
-            const emailNormalizado = email.trim().toLowerCase()
-            const nombreNormalizado = name.trim()
+        const { name, email, password } = request.body || {}
 
-            // 2. Validar que el usuario no exista (para eso usar el email)
-            const usuarioExistente = await buscarUsuarioPorEmail(emailNormalizado)
+        // 1. Validar campos del body
+        if (!validarStringRequerido(email)) {
+            throw new ServerError('El campo email es requerido', 400)
+        }
+        if (!validarEmail(email)) {
+            throw new ServerError("El campo email debe tener un formato valido", 400)
+        }
+        if (!validarStringRequerido(name)) {
+            throw new ServerError("El campo name es requerido", 400)
+        }
+        if (!validarStringRequerido(password)) {
+            return response.status(400).json({
+                ok: false,
+                message: "El campo password es requerido"
+            })
+        }
+        const emailNormalizado = email.trim().toLowerCase()
+        const nombreNormalizado = name.trim()
 
-            if (usuarioExistente) {
-                return response.status(409).json({
-                    ok: false,
-                    message: "Ya existe un usuario con ese email"
-                })
-            }
+        // 2. Validar que el usuario no exista (para eso usar el email)
+        const usuarioExistente = await buscarUsuarioPorEmail(emailNormalizado)
 
-            const contraseniaEncriptada = await bcrypt.hash(password, 12)
+        if (usuarioExistente) {
+            return response.status(409).json({
+                ok: false,
+                message: "Ya existe un usuario con ese email"
+            })
+        }
+
+        const contraseniaEncriptada = await bcrypt.hash(password, 12)
 
 
-            const usuarioCreado = await crearUsuario(name, email, contraseniaEncriptada)
+        const usuarioCreado = await crearUsuario(name, email, contraseniaEncriptada)
 
 
-            const token_de_verificacion = jwt.sign(
-                {
-                    email: email,
-                    id: usuarioCreado._id
-                },
-                ENVIRONMENT.JWT_SECRET_KEY
-            )
+        const token_de_verificacion = jwt.sign(
+            {
+                email: email,
+                id: usuarioCreado._id
+            },
+            ENVIRONMENT.JWT_SECRET_KEY
+        )
 
-            await mailerTransport.sendMail({
-                to: email,
-                from: ENVIRONMENT.GMAIL_USERNAME,
-                subject: 'Verifica tu correo electronico',
-                html: `
+        await mailerTransport.sendMail({
+            to: email,
+            from: ENVIRONMENT.GMAIL_USERNAME,
+            subject: 'Verifica tu correo electronico',
+            html: `
                 <h1>Verifica tu correo electronico</h1>
                 <a href='${ENVIRONMENT.URL_BACKEND}/api/auth/verify-email/${token_de_verificacion}'>Click aqui</a>
             `
-            })
+        })
 
 
 
 
 
 
-            return response.status(201).json({
-                ok: true,
-                message: "Usuario creado correctamente",
-                data: {
-                    user_created: {
-                        id: usuarioCreado._id,
-                        nombre: usuarioCreado.nombre,
-                        email: usuarioCreado.email
-                    },
-                    id_created: usuarioCreado._id
-                }
-            })
-        } catch (error) {
-            console.log("ERROR AL REGISTRAR USUARIO", error)
-            return response.status(500).json({
-                ok: false,
-                message: "Error interno del servidor",
-                error: error.message
-            })
-        }
+        return response.status(201).json({
+            ok: true,
+            message: "Usuario creado correctamente",
+            data: {
+                user_created: {
+                    id: usuarioCreado._id,
+                    nombre: usuarioCreado.nombre,
+                    email: usuarioCreado.email
+                },
+                id_created: usuarioCreado._id
+            }
+        })
+
     })
 
 //POST /api/auth/login
