@@ -12,13 +12,24 @@ export default function RegisterScreen() {
 
     const [loading, setLoading] = useState(false)
     const [response, setResponse] = useState(null)
+    const [error, setError] = useState(null)
 
 
     async function registerUser (){
-        setLoading(true)
-        const data = await register(formState.name, formState.email, formState.password)
-        setLoading(false)
-        setResponse(data)
+        try{
+            setLoading(true)
+            const data = await register(formState.name, formState.email, formState.password)
+            if(!data.ok){
+                throw new Error(data.message)
+            }
+            setResponse(data)
+        }
+        catch(error){
+            setError(error.message)
+        }
+        finally{
+            setLoading(false)
+        }
     }
 
     function handleSubmitRegister (event){
@@ -64,6 +75,9 @@ export default function RegisterScreen() {
                 </div>
                 {
                     response && !loading && <span>Registrado exitosamente!</span>
+                }
+                {
+                    error && !loading && <span>Error: {error}</span>
                 }
 
                 {
