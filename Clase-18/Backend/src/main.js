@@ -7,7 +7,7 @@ import authRouter from "./routes/auth.router.js";
 import workspaceRouter from "./routes/workspace.router.js";
 import mailerTransport from "./config/mailer.config.js";
 import ServerError from "./utils/serverError.utils.js";
-
+import cors from 'cors'
 
 connectMongoDB()
 
@@ -17,6 +17,10 @@ connectMongoDB()
 
 //Se crea la api de express
 const app = express()
+
+/* Habilitamos la consulta de origen cruzado */
+app.use(cors())
+
 
 //Middleware que permite que nuestro servidor de express PUEDA RECIBIR JSON
 app.use(express.json())

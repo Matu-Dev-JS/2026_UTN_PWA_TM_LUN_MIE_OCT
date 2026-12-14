@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import useForm from '../../hooks/useForm'
+import { register } from '../../services/authService'
 
 export default function RegisterScreen() {
 
@@ -10,10 +11,18 @@ export default function RegisterScreen() {
     })
 
     console.log(formState)
+
+    function handleSubmitRegister (event){
+
+        //Los formularios por defecto recargan la pagina al enviarse
+        event.preventDefault()
+
+        register(formState.name, formState.email, formState.password)
+    }   
     return (
         <div>
             <h1>Registrate en nuestra app</h1>
-            <form>
+            <form onSubmit={handleSubmitRegister}>
                 <div>
                     <label htmlFor="name">Ingrese su nombre:</label>
                     <input 
