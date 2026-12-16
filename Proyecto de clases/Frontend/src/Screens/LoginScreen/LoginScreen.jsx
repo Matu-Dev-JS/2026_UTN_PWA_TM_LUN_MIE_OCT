@@ -1,8 +1,11 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { login } from '../../services/authService'
 import useForm from '../../hooks/useForm'
 import useRequest from '../../hooks/useRequest'
+import { useNavigate } from 'react-router'
 export default function LoginScreen() {
+    const navigate = useNavigate()
+
     const { formState, onChangeInput } = useForm({
         email: '',
         password: ''
@@ -17,6 +20,17 @@ export default function LoginScreen() {
                 return  login(formState.email, formState.password)
             }
         )
+    }
+
+    
+    if(response && response.ok){
+        /* 
+        Localstorage es una tabla clave valor que permite guardar strings
+        La ventaja es que al quedar guardada en el navegador, el navegador memoriza las claves guardadas por cada pagina incluso aunque recargamos la pagina
+        */
+        localStorage.setItem('access_token', response.data.access_token)
+        //Redirecciona a home
+        navigate('/home')
     }
     return (
         <div>

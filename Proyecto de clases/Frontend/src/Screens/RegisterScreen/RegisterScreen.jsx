@@ -2,9 +2,10 @@ import React, { useState } from 'react'
 import useForm from '../../hooks/useForm'
 import { register } from '../../services/authService'
 import useRequest from '../../hooks/useRequest'
+import { useNavigate } from 'react-router'
 
 export default function RegisterScreen() {
-
+    const navigate = useNavigate()
     const {formState, onChangeInput} = useForm({
         name: '',
         email: '',
@@ -22,6 +23,16 @@ export default function RegisterScreen() {
             }
         )
     }   
+
+    if(response && response.ok){
+        setTimeout(
+            () => {
+                navigate('/login')
+
+            },
+            2000
+        )
+    }
     return (
         <div>
             <h1>Registrate en nuestra app</h1>
