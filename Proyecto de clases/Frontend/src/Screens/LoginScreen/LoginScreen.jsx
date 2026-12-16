@@ -2,9 +2,11 @@ import React, { useEffect, useState } from 'react'
 import { login } from '../../services/authService'
 import useForm from '../../hooks/useForm'
 import useRequest from '../../hooks/useRequest'
+import useAuth from '../../hooks/useAuth'
 import { useNavigate } from 'react-router'
 export default function LoginScreen() {
     const navigate = useNavigate()
+    const { iniciarSesion } = useAuth()
 
     const { formState, onChangeInput } = useForm({
         email: '',
@@ -23,15 +25,22 @@ export default function LoginScreen() {
     }
 
     console.log('Estado de respuesta',response)
-    if(response && response.ok){
-        /* 
-        Localstorage es una tabla clave valor que permite guardar strings
-        La ventaja es que al quedar guardada en el navegador, el navegador memoriza las claves guardadas por cada pagina incluso aunque recargamos la pagina
-        */
-        localStorage.setItem('access_token', response.data.access_token)
-        //Redirecciona a home
-        navigate('/home')
-    }
+
+    useEffect(
+        () => {
+            if(response && response.ok){
+                /* 
+                Guardamos el token en localStorage y en el contexto global:
+                localStorage lo memoriza el navegador (sobrevive a recargar la pagina)
+                y el contexto lo comparten todos los componentes de la app
+                */
+                iniciarSesion(response.data.access_token)
+                //Redirecciona a home
+                navigate('/home')
+            }
+        },
+        [response]
+    )
     return (
         <div>
             <h1>Iniciar Sesión</h1>

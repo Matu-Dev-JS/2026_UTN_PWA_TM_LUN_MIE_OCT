@@ -1,10 +1,12 @@
 import React from 'react'
 import { Navigate, Outlet } from 'react-router'
+import useAuth from '../hooks/useAuth'
 
 export default function AuthMiddleware() {
 
-    const access_token = localStorage.getItem('access_token')
-    if(!access_token){
+    const { isAuthenticated } = useAuth()
+
+    if(!isAuthenticated){
         return <Navigate to='/login'/>
     }
     else {
