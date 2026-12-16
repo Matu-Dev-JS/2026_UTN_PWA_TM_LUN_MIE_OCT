@@ -4,8 +4,10 @@ import { register } from '../../services/authService'
 import useRequest from '../../hooks/useRequest'
 import { useNavigate } from 'react-router'
 
+
 export default function RegisterScreen() {
     const navigate = useNavigate()
+
     const {formState, onChangeInput} = useForm({
         name: '',
         email: '',
