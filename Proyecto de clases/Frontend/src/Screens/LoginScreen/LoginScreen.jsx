@@ -22,7 +22,7 @@ export default function LoginScreen() {
         )
     }
 
-    
+    console.log('Estado de respuesta',response)
     if(response && response.ok){
         /* 
         Localstorage es una tabla clave valor que permite guardar strings
