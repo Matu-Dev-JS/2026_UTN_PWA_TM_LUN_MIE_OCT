@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import useForm from '../../hooks/useForm'
 import { register } from '../../services/authService'
+import useRequest from '../../hooks/useRequest'
 
 export default function RegisterScreen() {
 
@@ -10,36 +11,16 @@ export default function RegisterScreen() {
         password: ''
     })
 
-    const [loading, setLoading] = useState(false)
-    const [response, setResponse] = useState(null)
-    const [error, setError] = useState(null)
-
-
-    async function registerUser (){
-        try{
-            setLoading(true)
-            const data = await register(formState.name, formState.email, formState.password)
-            if(!data.ok){
-                throw new Error(data.message)
-            }
-            setResponse(data)
-            setError(null)
-        }
-        catch(error){
-            setError(error.message)
-            setResponse(null)
-        }
-        finally{
-            setLoading(false)
-        }
-    }
+    const {loading, response, error, sendRequest} = useRequest()
 
     function handleSubmitRegister (event){
-
-        //Los formularios por defecto recargan la pagina al enviarse
         event.preventDefault()
 
-        registerUser()
+        sendRequest(
+            () => {
+                return register(formState.name, formState.email, formState.password)
+            }
+        )
     }   
     return (
         <div>

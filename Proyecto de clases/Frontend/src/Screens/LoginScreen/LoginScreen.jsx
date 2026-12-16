@@ -1,36 +1,22 @@
 import React, { useState } from 'react'
 import { login } from '../../services/authService'
 import useForm from '../../hooks/useForm'
+import useRequest from '../../hooks/useRequest'
 export default function LoginScreen() {
     const { formState, onChangeInput } = useForm({
         email: '',
         password: ''
     })
-    const [loading, setLoading] = useState(false)
-    const [response, setResponse] = useState(null)
-    const [error, setError] = useState(null)
-    console.log(formState)
-    async function loginUser() {
-        try {
-            setLoading(true)
-            const data = await login(formState.email, formState.password)
-            if (!data.ok) {
-                throw new Error(data.message)
-            }
-            setResponse(data)
-            setError(null)
-        }
-        catch (error) {
-            setError(error.message)
-            setResponse(null)
-        }
-        finally {
-            setLoading(false)
-        }
-    }
+    
+    const {loading, error, response, sendRequest} = useRequest()
+
     function handleSubmit(event) {
         event.preventDefault()
-        loginUser()
+        sendRequest(
+            () => {
+                return  login(formState.email, formState.password)
+            }
+        )
     }
     return (
         <div>
