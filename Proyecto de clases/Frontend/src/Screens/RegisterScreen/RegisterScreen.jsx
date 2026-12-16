@@ -23,9 +23,11 @@ export default function RegisterScreen() {
                 throw new Error(data.message)
             }
             setResponse(data)
+            setError(null)
         }
         catch(error){
             setError(error.message)
+            setResponse(null)
         }
         finally{
             setLoading(false)
@@ -82,7 +84,7 @@ export default function RegisterScreen() {
 
                 {
                     loading 
-                    ? <button>Cargando</button>
+                    ? <button disabled>Cargando</button>
                     : <button type='input'>Registrarme</button>
                 }
                 

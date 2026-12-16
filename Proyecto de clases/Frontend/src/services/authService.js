@@ -21,3 +21,22 @@ export async function register (name, email, password){
     console.log(data)
     return data
 }
+
+
+export async function login (email, password){
+    const response = await fetch(
+        URL_BACKEND + '/api/auth/login',
+        {
+            method: 'POST',
+            body: JSON.stringify({
+                email: email, 
+                password: password
+            }),
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        }
+    )
+    const data = await response.json()
+    return data
+}
