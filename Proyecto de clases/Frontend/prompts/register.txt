@@ -1,0 +1,49 @@
+Listo, con eso definido este es el plan final. Todavía estoy en modo Plan, así que no escribí ningún archivo: cuando quieras implementarlo, pasá a un agente de construcción (o decime "implementá").
+Plan final
+Archivos
+Archivo	Acción
+src/index.css	Crear — reset, tokens globales, fuente Noto Sans, utilidades
+src/main.jsx	Modificar — import './index.css' (hoy no se importa ningún CSS)
+src/Screens/RegisterScreen/RegisterScreen.css	Crear — estilos del componente con prefijo .register-
+src/Screens/RegisterScreen/RegisterScreen.jsx	Modificar — import del CSS, clases, wording Slack, logo SVG, link a login, fixes
+1. src/index.css
+- Primera línea: @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&display=swap');
+- :root:
+- --color-primary: #611F69; · --color-primary-hover: #4A154B; · --color-primary-active: #3F0E40;
+- --color-text: #181818; · --color-text-muted: #616061;
+- --color-border: #868686; · --color-border-soft: #DDDDDD;
+- --color-link: #1264A3; · --color-error: #E01E5A; · --color-success: #007A5A;
+- --color-focus-ring: rgba(97, 31, 105, .25);
+- --font-base: 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+- --radius: 4px; · --control-height: 44px;
+- Reset: box-sizing: border-box, márgenes en 0, body con font-family: var(--font-base), color: var(--color-text), background: #fff, -webkit-font-smoothing: antialiased, line-height: 1.4, #root { min-height: 100dvh }.
+- Utilidad .sr-only para labels accesibles.
+2. RegisterScreen.css
+- .register-screen: min-height: 100dvh, fondo blanco, columna centrada, padding responsive.
+- .register-brand: logo arriba; .register-logo (24–28px) + .register-wordmark (#4A154B, 700, letter-spacing: -0.02em, 22px).
+- .register-card: max-width: 400px, centrada, sin sombra (Slack usa fondo plano).
+- .register-title: clamp(30px, 5vw, 40px), 700, letter-spacing: -0.5px, line-height: 1.15.
+- .register-subtitle: 17px, --color-text-muted.
+- .register-form: display: grid; gap: 20px.
+- .register-label: 15px, 700, alineado a la izquierda; .register-hint 13px gris.
+- .register-input: 100%, height: 44px, border: 1px solid var(--color-border), border-radius: 4px, 16px, padding 0 12px; :focus → borde #611F69 + box-shadow: 0 0 0 1px #611F69; placeholder #868686; :disabled.
+- .register-button: full width, 44px, #611F69, blanco, 700, 18px, radius 4px; :hover #4A154B; :active #3F0E40; :focus-visible ring; :disabled opacidad .65 + not-allowed.
+- .register-alert--error (fondo #FDF0F4, texto #E01E5A) y .register-alert--success (fondo #EAF6F1, texto #007A5A), border-radius: 4px.
+- .register-footer + .register-link: 15px, link en #1264A3, underline en hover.
+- @media (max-width: 480px): padding 16px, título 28px, inputs 16px (evita zoom iOS).
+- @media (prefers-reduced-motion: reduce): sin transiciones.
+3. RegisterScreen.jsx
+- Logo oficial de Slack: SVG inline con los 4 paths oficiales (2019) — #E01E5A, #36C5F0, #2EB67D, #ECB22E (ya tengo los paths exactos del icono de Wikimedia) + wordmark de texto "Slack" en #4A154B. aria-hidden en el SVG y texto accesible.
+- Wording tipo Slack (sin Google/Apple, sin checkbox de marketing, sin código de verificación):
+- Título: "Crea tu cuenta en Slack"
+- Subtítulo: "Te damos la bienvenida. Completá tus datos para empezar."
+- Labels: "¿Cuál es tu nombre?" (+ ayuda "Así te van a ver tus compañeros de trabajo."), "¿Cuál es tu correo electrónico?" (placeholder="nombre@empresa.com"), "¿Cuál es tu contraseña?" (+ ayuda "Usá al menos 8 caracteres.")
+- Botón: "Continuar" / "Cargando…"
+- Éxito: "¡Genial! Tu cuenta se creó correctamente. Redirigiendo al inicio de sesión…"
+- Footer: "¿Ya tienes una cuenta? Inicia sesión" → <Link to="/login">
+- Fixes funcionales:
+1. type='input' → type='submit'
+2. required, autoComplete (name, email, new-password), minLength={8}
+3. setTimeout de redirección movido a useEffect (hoy se ejecuta en cada render)
+4. role="status"/role="alert" + aria-live en mensajes y aria-busy en el form
+¿Lo implemento cuando cambies de agente?
