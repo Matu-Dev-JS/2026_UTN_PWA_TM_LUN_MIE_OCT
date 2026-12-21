@@ -7,8 +7,8 @@
 */
 
 import ENVIRONMENT from "../config/environment.config.js"
-import mailerTransport from "../config/mailer.config.js"
 import { actualizarUsuarioPorId, buscarUsuarioPorEmail, buscarUsuarioPorId, crearUsuario } from "../repository/user.repository.js"
+import authService from "../services/auth.service.js"
 import ServerError from "../utils/serverError.utils.js"
 import jwt from 'jsonwebtoken'
 import bcrypt from 'bcrypt'
@@ -41,23 +41,7 @@ class AuthController {
 
         const usuarioCreado = await crearUsuario(name, email, contraseniaEncriptada)
 
-        const token_de_verificacion = jwt.sign(
-            {
-                email: email,
-                id: usuarioCreado._id
-            },
-            ENVIRONMENT.JWT_SECRET_KEY
-        )
-
-        await mailerTransport.sendMail({
-            to: email,
-            from: ENVIRONMENT.GMAIL_USERNAME,
-            subject: 'Verifica tu correo electronico',
-            html: `
-                <h1>Verifica tu correo electronico</h1>
-                <a href='${ENVIRONMENT.URL_BACKEND}/api/auth/verify-email/${token_de_verificacion}'>Click aqui</a>
-            `
-        })
+        await authService.enviarCorreoDeVerificacion(usuarioCreado)
 
         return response.status(201).json({
             ok: true,
@@ -179,6 +163,41 @@ class AuthController {
             ok: true,
             message: "Email verificado correctamente"
         });
+    }
+
+    /* 
+    POST /api/auth/resend-verification-email
+    body: {email}
+
+    1. Validar que el email este presente y tenga formato valido
+    2. Buscar al usuario por email
+    3. Si el usuario existe y todavia no verifico su email:
+        - Generar un nuevo token de verificacion y reenviar el correo
+    4. Responder SIEMPRE con el mismo mensaje generico para no revelar
+       si el email existe o si la cuenta ya estaba verificada
+    */
+    async resendVerificationEmail(request, response) {
+        const { email } = request.body || {}
+
+        if (!validarStringRequerido(email)) {
+            throw new ServerError('El campo email es requerido', 400)
+        }
+        if (!validarEmail(email)) {
+            throw new ServerError("El campo email debe tener un formato valido", 400)
+        }
+
+        const MENSAJE_GENERICO = "Te enviaremos un correo electronico con los pasos para verificar tu cuenta"
+
+        const usuario = await buscarUsuarioPorEmail(email)
+
+        if (usuario && !usuario.email_verificado) {
+            await authService.enviarCorreoDeVerificacion(usuario)
+        }
+
+        return response.status(200).json({
+            ok: true,
+            message: MENSAJE_GENERICO
+        })
     }
 }
 

@@ -22,4 +22,11 @@ authRouter.get(
     authController.verifyEmail
 )
 
+// POST /api/auth/resend-verification-email
+// body: {email}
+authRouter.post(
+    "/resend-verification-email",
+    authController.resendVerificationEmail
+)
+
 export default authRouter
