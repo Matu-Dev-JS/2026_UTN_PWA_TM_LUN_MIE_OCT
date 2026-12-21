@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&display=swap');
+
+/* ==========================================================================
+   Variables globales (colores, tipografía, radios y medidas)
+   ========================================================================== */
+:root {
+  /* Color principal de marca */
+  --color-primary: #611F69;
+  --color-primary-hover: #4A154B;
+  --color-primary-active: #3F0E40;
+
+  /* Texto */
+  --color-text: #181818;
+  --color-text-muted: #616061;
+
+  /* Superficies y bordes */
+  --color-bg: #FFFFFF;
+  --color-border: #868686;
+  --color-border-soft: #DDDDDD;
+
+  /* Estados */
+  --color-link: #1264A3;
+  --color-link-hover: #0B4C8C;
+  --color-error: #E01E5A;
+  --color-error-bg: #FDF0F4;
+  --color-success: #007A5A;
+  --color-success-bg: #EAF6F1;
+  --color-focus-ring: rgba(97, 31, 105, 0.25);
+
+  /* Tipografía */
+  --font-base: 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* Formas y medidas */
+  --radius: 12px;
+  --control-height: 44px;
+}
+
+/* ==========================================================================
+   Reset mínimo
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--color-link);
+}
+
+/* ==========================================================================
+   Utilidades
+   ========================================================================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

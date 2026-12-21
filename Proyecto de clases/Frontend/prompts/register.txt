@@ -1,3 +1,8 @@
+PROMPT ORIGINAL:
+En la registerScreen quiero hacer los estilos, dentro de la misma carpeta de la screen podes hacer el .css de la pantalla, los estilos deben ser nativos en CSS. Si consideras que cierto estilo debe ser global EJ: variables de colores globales, fuentes o estilos utilitarios hacelos en index.css dentro de src. Si son estilos de componente hacelos en el mismo componente (EJ: inputs o form o btn). Los estilos deben ser similares a Slack, lo mas similar posible, usaremos la fuente Noto Sans de google fonts, el color principal es 611F69, letras oscuras en 181818. Podes ir a la pantalla de registro de slack para implementar un wording similar, pero si hay funcionalidad es o discrepancias con el nuestro no las pongas, ej: boton de iniciar sesion con google, apple. Podes agregar tambien un link a login tipo "si ya estas registrado..."
+
+
+IMPLEMENTACION:
 Listo, con eso definido este es el plan final. Todavía estoy en modo Plan, así que no escribí ningún archivo: cuando quieras implementarlo, pasá a un agente de construcción (o decime "implementá").
 Plan final
 Archivos
