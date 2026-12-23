@@ -1,0 +1,15 @@
+PASO A PASO de como deberia ser un recupero de contraseña (Front y Back)
+
+1. [FRONT] Pantalla donde se pida el email del usuario. "Has olvidado tu contraseña?" Ingresa tu email /forgot-password
+
+2. [BACK] un endpoint /api/auth/forgot-password Recibir el email, validarlo y enviar un correo electronico con un ancla que lo lleve a la pantalla del frontend para cambiar contraseña
+
+3. [FRONT] Pantalla cambiar contraseña /reset-password/:reset-token que tendra un formulario con la nueva contraseña, al enviarlo se enviara un fetch a /api/auth/reset-password/:reset-token 
+
+4. [BACK] un endpoint /api/auth/reset-password/:reset-token  que reciba el token y por body una password y cambie la contraseña y redireccione en 3seg a la login screen
+
+CORRECCIONES:
+    En "Ingresá tu correo electrónico y te enviaremos un enlace para elegir una nueva contraseña." decir "Ingresá tu correo electrónico y te enviaremos las instrucciones para restablecerla".
+    En "Enviar enlace de recuperacion" debe decir "Enviar instrucciones"
+    En "Si el correo está registrado, te enviaremos un enlace para restablecer tu contraseña." cambiar por "Si el correo está registrado, te enviaremos las instrucciones para restablecer tu contraseña."
+

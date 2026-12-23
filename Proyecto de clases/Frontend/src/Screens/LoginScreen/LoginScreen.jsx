@@ -3,6 +3,7 @@ import { login } from '../../services/authService'
 import useForm from '../../hooks/useForm'
 import useRequest from '../../hooks/useRequest'
 import useAuth from '../../hooks/useAuth'
+import PasswordInput from '../../components/PasswordInput'
 import { Link, useNavigate } from 'react-router'
 import './LoginScreen.css'
 
@@ -94,9 +95,8 @@ export default function LoginScreen() {
                         <label className="login-label" htmlFor="password">
                             ¿Cuál es tu contraseña?
                         </label>
-                        <input
+                        <PasswordInput
                             className="login-input"
-                            type="password"
                             id="password"
                             name="password"
                             value={formState.password}
@@ -139,6 +139,11 @@ export default function LoginScreen() {
                 </form>
 
                 <div className="login-meta">
+                    <p className="login-meta-row">
+                        <Link className="login-link" to="/forgot-password">
+                            ¿Olvidaste tu contraseña?
+                        </Link>
+                    </p>
                     <p className="login-meta-row">
                         <span>¿Aún no tienes cuenta?</span>
                         <Link className="login-link" to="/register">

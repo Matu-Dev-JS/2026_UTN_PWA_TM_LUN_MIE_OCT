@@ -68,3 +68,37 @@ export async function resendVerificationEmail (email){
     const data = await response.json()
     return data
 }
+
+export async function forgotPassword (email){
+    const response = await fetch(
+        URL_BACKEND + '/api/auth/forgot-password',
+        {
+            method: 'POST',
+            body: JSON.stringify({
+                email: email
+            }),
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        }
+    )
+    const data = await response.json()
+    return data
+}
+
+export async function resetPassword (resetToken, password){
+    const response = await fetch(
+        URL_BACKEND + '/api/auth/reset-password/' + encodeURIComponent(resetToken),
+        {
+            method: 'POST',
+            body: JSON.stringify({
+                password: password
+            }),
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        }
+    )
+    const data = await response.json()
+    return data
+}

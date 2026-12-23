@@ -2,6 +2,7 @@ import React, { useEffect } from 'react'
 import useForm from '../../hooks/useForm'
 import { register } from '../../services/authService'
 import useRequest from '../../hooks/useRequest'
+import PasswordInput from '../../components/PasswordInput'
 import { Link, useNavigate } from 'react-router'
 import './RegisterScreen.css'
 
@@ -117,9 +118,8 @@ export default function RegisterScreen() {
                         <label className="register-label" htmlFor="password">
                             ¿Cuál es tu contraseña?
                         </label>
-                        <input
+                        <PasswordInput
                             className="register-input"
-                            type="password"
                             id="password"
                             name="password"
                             value={formState.password}

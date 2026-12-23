@@ -29,4 +29,18 @@ authRouter.post(
     authController.resendVerificationEmail
 )
 
+// POST /api/auth/forgot-password
+// body: {email}
+authRouter.post(
+    "/forgot-password",
+    authController.forgotPassword
+)
+
+// POST /api/auth/reset-password/:reset_token
+// body: {password}
+authRouter.post(
+    "/reset-password/:reset_token",
+    authController.resetPassword
+)
+
 export default authRouter
