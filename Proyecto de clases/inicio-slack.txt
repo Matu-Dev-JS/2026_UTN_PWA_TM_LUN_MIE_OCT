@@ -1,0 +1,11 @@
+Objetivo del prompt: 
+    Al entrar debe enlistarse los espacios de trabajo a los que pertenecemos
+    Debe haber un boton para ir a pantalla de crear nuevo espacio de trabajo 
+
+ PASO A PASO:
+1. [FRONT] Una vez logueado como usuario, se debe renderizar en pantalla /home una card que se llame “Mis espacios de trabajo” que muestre en pantalla lo siguiente:
+-Todos los espacios de trabajos a los que pertenecemos (Cada espacio con su nombre, y la cantidad de miembros que contiene) y un boton para poder ingresar a dicho espacio “Iniciar + una flecha arrow hacia la derecha”. 
+- un boton de “Crear nuevos espacios” que me redireccione a /create-workspace 
+2- [BACK]: en GET /api/workspaces devolver la lista de espacios de trabajo con la cantidad de miembros de cada uno a los que pertenece el cliente
+3. [FRONT] Al dar click a un espacio de trabajo redireccionar a la pantalla /workspace/:workspace_id
+4. [FRONT] Al dar click en “Crear nuevos espacios” redireccionar a la pantalla /create-workspace
