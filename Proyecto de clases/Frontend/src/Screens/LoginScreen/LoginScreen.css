@@ -170,11 +170,30 @@
   cursor: not-allowed;
 }
 
-/* Link a registro */
-.login-footer {
-  margin-top: 24px;
+/* Preguntas debajo del form: alineadas a la izquierda, con el arranque del form */
+.login-meta {
+  width: 100%;
+  max-width: 368px;
+  margin: 24px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+}
+
+.login-meta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 6px;
   font-size: 15px;
   color: var(--color-text-muted);
+}
+
+.login-meta-row .login-link {
+  white-space: nowrap;
 }
 
 .login-link {

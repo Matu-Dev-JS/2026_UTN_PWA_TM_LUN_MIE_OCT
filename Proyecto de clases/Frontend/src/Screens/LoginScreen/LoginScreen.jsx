@@ -138,12 +138,20 @@ export default function LoginScreen() {
                     </button>
                 </form>
 
-                <p className="login-footer">
-                    ¿Primera vez en Slack?{' '}
-                    <Link className="login-link" to="/register">
-                        Crea una cuenta
-                    </Link>
-                </p>
+                <div className="login-meta">
+                    <p className="login-meta-row">
+                        <span>¿Aún no tienes cuenta?</span>
+                        <Link className="login-link" to="/register">
+                            Crea una cuenta
+                        </Link>
+                    </p>
+                    <p className="login-meta-row">
+                        <span>¿Aún no has validado tu correo?</span>
+                        <Link className="login-link" to="/resend-verification-email">
+                            Validar
+                        </Link>
+                    </p>
+                </div>
             </main>
         </div>
     )

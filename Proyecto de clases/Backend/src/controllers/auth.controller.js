@@ -174,7 +174,7 @@ class AuthController {
     3. Si el usuario existe y todavia no verifico su email:
         - Generar un nuevo token de verificacion y reenviar el correo
     4. Responder SIEMPRE con el mismo mensaje generico para no revelar
-       si el email existe o si la cuenta ya estaba verificada
+        si el email existe o si la cuenta ya estaba verificada
     */
     async resendVerificationEmail(request, response) {
         const { email } = request.body || {}

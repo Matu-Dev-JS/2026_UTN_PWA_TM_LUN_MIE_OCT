@@ -1,0 +1,147 @@
+/* ==========================================================================
+   EmailVerifiedScreen
+   ========================================================================== */
+
+.email-verified-screen {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background-color: var(--color-bg);
+}
+
+/* Marca (logo oficial de Slack + wordmark), centrada arriba del título */
+.email-verified-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.email-verified-logo {
+  width: 32px;
+  height: 32px;
+}
+
+.email-verified-wordmark {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-primary-hover);
+}
+
+/* Tarjeta central */
+.email-verified-card {
+  width: 100%;
+  max-width: 700px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.email-verified-title {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  color: var(--color-text);
+  text-wrap: balance;
+}
+
+.email-verified-subtitle {
+  margin-top: 12px;
+  max-width: 560px;
+  font-size: 17px;
+  color: var(--color-text-muted);
+}
+
+/* Mensajes de estado */
+.email-verified-alert {
+  width: 100%;
+  max-width: 368px;
+  margin-top: 24px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: var(--radius);
+  text-align: left;
+}
+
+.email-verified-alert--error {
+  color: var(--color-error);
+  background-color: var(--color-error-bg);
+  border: 1px solid rgba(224, 30, 90, 0.25);
+}
+
+.email-verified-alert--success {
+  color: var(--color-success);
+  background-color: var(--color-success-bg);
+  border: 1px solid rgba(0, 122, 90, 0.25);
+}
+
+/* Links a login / reenvío */
+.email-verified-meta {
+  width: 100%;
+  max-width: 368px;
+  margin: 24px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+}
+
+.email-verified-footer {
+  margin-top: 20px;
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.email-verified-meta .email-verified-footer {
+  margin-top: 0;
+  width: 100%;
+  text-align: left;
+}
+
+.email-verified-link {
+  color: var(--color-link);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.email-verified-link:hover {
+  color: var(--color-link-hover);
+  text-decoration: underline;
+}
+
+.email-verified-link:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   Responsive y accesibilidad
+   ========================================================================== */
+@media (max-width: 640px) {
+  .email-verified-title {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .email-verified-screen {
+    padding: 16px;
+  }
+
+  .email-verified-title {
+    font-size: 28px;
+  }
+
+  .email-verified-subtitle {
+    font-size: 16px;
+  }
+}

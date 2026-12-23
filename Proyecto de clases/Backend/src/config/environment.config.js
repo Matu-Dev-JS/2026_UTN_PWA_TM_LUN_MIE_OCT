@@ -17,7 +17,8 @@ const ENVIRONMENT = {
     JWT_SECRET_KEY: process.env.JWT_SECRET_KEY,
     GMAIL_PASSWORD: process.env.GMAIL_PASSWORD,
     GMAIL_USERNAME: process.env.GMAIL_USERNAME,
-    URL_BACKEND: process.env.URL_BACKEND
+    URL_BACKEND: process.env.URL_BACKEND,
+    URL_FRONTEND: process.env.URL_FRONTEND
 }
 
 
